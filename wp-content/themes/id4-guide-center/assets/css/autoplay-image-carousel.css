@@ -1,0 +1,249 @@
+:root {
+    --progress-bar-color: #333;
+    --control-icon-color: #a0a0a0;
+    --color-tilet: #02518a;
+    --id4-color-bg-section: #f0f1f2;
+    --id4-color-bg-section-2: #f9fdfe;
+    --id4-font-size-title: 2rem;
+    --id4-font-size-title-left: 40px;
+    --font-size-des: 16px;
+    --id4-font-family: 'SVN-Effra';
+    --max-width-section: 820px;
+    --maxw: 1200px;
+    --id4-border-radius: 28px;
+    /* canh khoảng cách */
+    --space-block: 90px;
+    --space-in-block: 60px;
+    --space-title: 30px;
+}
+
+.id4-image-MHDPT {
+    font-family: var(--font-family);
+    background-image: url('http://localhost/iD4Center/wp-content/uploads/2025/10/bg05_1.png');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow-x: hidden;
+}
+
+.id4-image-MHDPT__swiper {
+    width: 100%;
+    /* padding: 20px 0; */
+    overflow: visible;
+}
+
+.id4-image-MHDPT .swiper-wrapper {
+    will-change: transform;
+}
+
+.id4-image-MHDPT .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--id4-color-bg-section);
+    border-radius: 24px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: var(--size-width-card);
+    /* height: 562px;462px */
+    height: calc(var(--size-width-card)/2);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    will-change: transform;
+}
+
+.id4-image-MHDPT .swiper-slide {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.id4-image-MHDPT .swiper-slide .id4-image-MHDPT__slide-inner {
+    border-radius: 28px;
+    height: 100%;
+    width: 100%;
+}
+
+.id4-image-MHDPT .swiper-slide:nth-child(1) {
+    background-image: url('http://localhost/iD4Center/wp-content/uploads/2025/09/ID-4-STACKABLE-GUIDE-1@4x.png');
+    background-size: 100% 100%;
+}
+
+.id4-image-MHDPT .swiper-slide:nth-child(2) {
+    background-image: url('http://localhost/iD4Center/wp-content/uploads/2025/09/ID-4-STACKABLE-GUIDE-2@4x.png');
+    background-size: 100% 100%;
+}
+
+.id4-image-MHDPT .swiper-slide:nth-child(3) {
+    background-image: url('http://localhost/iD4Center/wp-content/uploads/2025/09/ID-4-STACKABLE-GUIDE-3@4x.png');
+    background-size: 100% 100%;
+}
+
+.id4-image-MHDPT .swiper-slide:nth-child(4) {
+    background-image: url('http://localhost/iD4Center/wp-content/uploads/2025/09/ID-4-STACKABLE-GUIDE-4@4x.png');
+    background-size: 100% 100%;
+}
+
+.id4-image-MHDPT .swiper-slide:nth-child(5) {
+    background-image: url('http://localhost/iD4Center/wp-content/uploads/2025/09/ID-4-STACKABLE-GUIDE-5@4x.png');
+    background-size: 100% 100%;
+}
+
+.id4-image-MHDPT__slide-inner {
+    box-sizing: border-box;
+
+}
+
+.id4-image-MHDPT__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    /* margin-top: 20px; */
+    width: 100%;
+    position: relative;
+    z-index: 10;
+    margin: 10px 0px 0px 0px;
+}
+
+.id4-image-MHDPT__pagination.swiper-pagination-bullets {
+    position: static;
+    display: flex;
+    gap: 6px;
+    width: auto;
+}
+
+.id4-image-MHDPT__pagination .swiper-pagination-bullet {
+    width: 70px;
+    height: 8px;
+    border-radius: 3px;
+    background-color: var(--control-icon-color);
+    opacity: 1;
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.3s;
+}
+
+.id4-image-MHDPT__pagination .swiper-pagination-bullet-active {
+    background-color: var(--control-icon-color);
+}
+
+.id4-image-MHDPT__pagination .swiper-pagination-bullet-active::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--progress-bar-color);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation-name: id4-image-MHDPT-progressFill;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+    animation-duration: var(--id4-autoplay-delay, 5s);
+    animation-play-state: running;
+}
+
+.id4-image-MHDPT.autoplay-paused .swiper-pagination-bullet-active::after {
+    animation-play-state: paused;
+}
+
+@keyframes id4-image-MHDPT-progressFill {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.id4-image-MHDPT__autoplay-control {
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--control-icon-color);
+}
+
+.id4-image-MHDPT__autoplay-control .id4-image-MHDPT__icon {
+    display: none;
+}
+
+.id4-image-MHDPT__autoplay-control.playing .id4-image-MHDPT__icon--pause {
+    display: block;
+}
+
+.id4-image-MHDPT__autoplay-control.paused .id4-image-MHDPT__icon--play {
+    display: block;
+}
+
+
+/* Thêm mã CSS cho pop-up trên giao diện mobile */
+
+.id4-image-MHDPT__popup-mobile {
+    display: none;
+    /* Mặc định ẩn trên desktop */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    /* Đảm bảo nằm trên mọi thứ */
+    background-color: white;
+    /* Màu nền pop-up */
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    transform: translateY(100%);
+    /* Bắt đầu ẩn dưới màn hình */
+    transition: transform 0.3s ease-out;
+}
+
+.id4-image-MHDPT__popup-mobile.is-open {
+    transform: translateY(0);
+    /* Hiện pop-up */
+}
+
+.id4-image-MHDPT__popup-content {
+    /* Tùy chỉnh nội dung pop-up */
+    font-family: var(--id4-font-family);
+    color: var(--progress-bar-color);
+    text-align: center;
+}
+
+.id4-image-MHDPT__popup-close {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--control-icon-color);
+}
+
+@media (max-width: 768px) {
+    .id4-image-MHDPT .swiper-slide {
+        width: 90%;
+        height: 200px;
+    }
+
+    .id4-image-MHDPT__pagination .swiper-pagination-bullet {
+        width: 25px;
+        height: 6px;
+        border-radius: 3px;
+        background-color: var(--control-icon-color);
+        opacity: 1;
+        position: relative;
+        overflow: hidden;
+        transition: background-color 0.3s;
+    }
+
+    /* Hiển thị pop-up trên mobile */
+    .id4-image-MHDPT__popup-mobile {
+        display: block;
+    }
+}

@@ -1,0 +1,349 @@
+:root {
+    --progress-bar-color: #333;
+    --inactive-bar-color: #d8d8d8;
+    --control-icon-color: #a0a0a0;
+    /* font */
+    --id4-font-family: 'SVN-Effra';
+    /* màu sắc icon */
+    --id4-body-text: #333;
+    /* màu bag */
+    --color-tilet: #02518a;
+    --id4-color-bg-section: #f0f1f2;
+    --id4-color-bg-section-2: #f9fdfe;
+    --id4-card-bg: #fff;
+    /* size  chữ */
+    --id4-font-size-title: 2rem;
+    --id4-font-size-title-left: 40px;
+    --font-size-des: 16px;
+    /* kích thước */
+    --max-width-section: 820px;
+    --maxw: 1200px;
+    --id4-border-radius: 28px;
+    /* spacing */
+    --space-block: 90px;
+    --space-in-block: 60px;
+    --space-title: 30px;
+    /* size card  */
+    --size--width-card: 850px;
+}
+
+.id-guide__section-title {
+    font-family: var(--font-family);
+    font-size: var(--id4-font-size-title);
+    font-weight: 700;
+    color: var(--color-title);
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.DNBS-iD4-container {
+    background-image: url('http://localhost/iD4Center/wp-content/uploads/2025/10/bg08.png');
+    background-size: 100% 100%;
+    background-position: top;
+    background-repeat: no-repeat;
+}
+
+.DNBS-iD4-container {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Styles for the new title */
+
+.DNBS-iD4__section-title {
+    font-family: var(--font-family);
+    font-size: var(--id4-font-size-title);
+    font-weight: 700;
+    color: var(--color-tilet);
+    text-align: center;
+    text-transform: uppercase;
+    padding-top: var(--space-in-block);
+    padding-bottom: calc(var(--space-in-block) - 12px);
+}
+
+.DNBS-iD4 {
+    font-family: var(--font-family);
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.DNBS-iD4__swiper {
+    width: 100%;
+    /* padding: 20px 0; */
+    overflow: visible;
+}
+
+.DNBS-iD4 .swiper-wrapper {
+    will-change: transform;
+}
+
+.DNBS-iD4 .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--id4-card-bg);
+    border-radius: 24px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    max-width: var(--size--width-card);
+    height: calc(var(--size--width-card)/2);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    will-change: transform;
+    overflow: hidden;
+    position: relative;
+    transform: scale(0.9);
+    opacity: 0.75;
+    pointer-events: none;
+}
+
+.DNBS-iD4 .swiper-slide-active {
+    transform: scale(1);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.DNBS-iD4 .swiper-slide .DNBS-iD4__slide-inner {
+    border-radius: 24px;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    background-image: url('http://localhost/iD4Center/wp-content/uploads/2025/09/bg-bs-id4guide@4x.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.DNBS-iD4__slide-text {
+    flex: 1 1 50%;
+    padding: 40px;
+    padding-left: 60px;
+    box-sizing: border-box;
+    color: var(--id4-body-text);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+.DNBS-iD4__slide-text strong {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--id4-title-color);
+    display: block;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.DNBS-iD4__slide-text .subtitle {
+    font-size: 18px;
+    color: var(--color-tilet);
+    margin: 0;
+    margin-bottom: 24px;
+}
+
+.DNBS-iD4__slide-text ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.DNBS-iD4__slide-text li {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--id4-body-text);
+    margin-bottom: 12px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.DNBS-iD4__slide-text li::before {
+    content: '•';
+    color: var(--id4-title-color);
+    font-weight: bold;
+    display: inline-block;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.DNBS-iD4__slide-image {
+    flex: 1 1 50%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+}
+
+.DNBS-iD4__slide-image img {
+    max-width: 100%;
+    max-height: 90%;
+    height: auto;
+    object-fit: contain;
+    object-position: bottom center;
+}
+
+.DNBS-iD4__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+    margin-top: 20px;
+}
+
+.DNBS-iD4__pagination.swiper-pagination-bullets {
+    position: static;
+    display: flex;
+    gap: 6px;
+    width: auto;
+}
+
+.DNBS-iD4__pagination .swiper-pagination-bullet {
+    width: 60px;
+    height: 6px;
+    border-radius: 3px;
+    background-color: var(--inactive-bar-color);
+    opacity: 1;
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.3s;
+}
+
+.DNBS-iD4__pagination .swiper-pagination-bullet-active {
+    background-color: var(--inactive-bar-color);
+}
+
+.DNBS-iD4__pagination .swiper-pagination-bullet-active::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--progress-bar-color);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation-name: id-guide-progressFill;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+    animation-duration: var(--id4-autoplay-delay, 5s);
+    animation-play-state: running;
+}
+
+.DNBS-iD4.autoplay-paused .swiper-pagination-bullet-active::after {
+    animation-play-state: paused;
+}
+
+@keyframes id-guide-progressFill {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.DNBS-iD4__autoplay-control {
+    cursor: pointer;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--control-icon-color);
+}
+
+.DNBS-iD4__autoplay-control .DNBS-iD4__icon {
+    display: none;
+}
+
+.DNBS-iD4__autoplay-control.playing .DNBS-iD4__icon--pause {
+    display: block;
+}
+
+.DNBS-iD4__autoplay-control.paused .DNBS-iD4__icon--play {
+    display: block;
+}
+
+@media (max-width: 1000px) {
+    .DNBS-iD4 .swiper-slide {
+        width: 90%;
+        height: auto;
+        min-height: 500px;
+        transform: scale(0.95);
+        opacity: 0.7;
+    }
+
+    .DNBS-iD4 .swiper-slide-active {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    .DNBS-iD4 .swiper-slide .DNBS-iD4__slide-inner {
+        flex-direction: column;
+    }
+
+    .DNBS-iD4__slide-text {
+        order: 2;
+        width: 100%;
+        flex: 1 1 auto;
+        padding: 24px;
+    }
+
+    .DNBS-iD4__slide-text strong {
+        font-size: 22px;
+    }
+
+    .DNBS-iD4__slide-text .subtitle {
+        font-size: 16px;
+    }
+
+    .DNBS-iD4__slide-text li {
+        font-size: 14px;
+    }
+
+    .DNBS-iD4__slide-image {
+        order: 1;
+        width: 100%;
+        flex: 1 1 250px;
+        min-height: 250px;
+    }
+
+    .DNBS-iD4__slide-image img {
+        max-height: 100%;
+    }
+
+    .DNBS-iD4__pagination .swiper-pagination-bullet {
+        width: 40px;
+        height: 5px;
+    }
+
+    .DNBS-iD4__autoplay-control {
+        width: 20px;
+        height: 20px;
+    }
+
+    .DNBS-iD4__autoplay-control svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .DNBS-iD4__section-title {
+        font-size: 28px;
+        /* Smaller title on mobile */
+        margin-bottom: 20px;
+    }
+}

@@ -1,0 +1,448 @@
+/* Lớp bao bọc toàn bộ trang, dùng để căn giữa nội dung */
+.page-wrapper {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    /* Đảm bảo padding không làm tăng kích thước của phần tử */
+}
+
+/* Vùng chứa bộ sưu tập video */
+.gallery-container {
+    box-sizing: border-box;
+    width: 140px;
+    padding: 20px;
+}
+
+/* Danh sách (ul) chứa các video */
+.video-gallery {
+    display: flex;
+    /* Sắp xếp các video theo hàng ngang */
+    justify-content: center;
+    /* Căn giữa các video trong hàng */
+    gap: 20px;
+    /* Khoảng cách 15px giữa các video */
+    list-style: none;
+    /* Xóa dấu chấm đầu dòng của danh sách */
+    padding: 0;
+    /* Xóa đệm mặc định */
+    margin: 0;
+    /* Xóa lề mặc định */
+}
+
+.col,
+.columns,
+.gallery-item {
+    margin: 0;
+    padding: 0 !important;
+    position: relative;
+    width: 100%;
+}
+
+
+
+/* Từng mục (li) trong bộ sưu tập */
+.gallery-item {
+    position: relative;
+    width: 125px;
+    height: 250px;
+    /* Chiều cao cố định */
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform var(--transition-speed) ease;
+    flex-shrink: 0;
+    /* Ngăn không cho mục bị co lại khi không đủ không gian */
+}
+
+/* Hiệu ứng khi di chuột vào một mục video */
+.gallery-item:hover {
+    transform: scale(1.01);
+    /* Phóng to mục lên 5% */
+}
+
+/* Thẻ video bên trong mỗi mục */
+.gallery-item video {
+    width: 100%;
+    /* Chiều rộng bằng mục chứa nó */
+    height: 100%;
+    /* Chiều cao bằng mục chứa nó */
+    object-fit: cover;
+    /* Video sẽ được cắt để lấp đầy khung mà không bị méo hình */
+}
+
+
+/* Lớp phủ chứa tiêu đề video ở dưới cùng */
+.item-overlay {
+    position: absolute;
+    /* Định vị tuyệt đối so với .gallery-item */
+    bottom: 0;
+    /* Nằm ở dưới cùng */
+    left: 0;
+    width: 100%;
+    padding: 20px 15px 15px;
+    color: white;
+    font-weight: bold;
+    font-size: 0.8em;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    /* Hiệu ứng gradient mờ dần từ dưới lên */
+    text-align: center;
+    pointer-events: none;
+    /* Lớp phủ này không cản trở việc click chuột vào video */
+}
+
+
+
+/* Lớp phủ chứa nút play/expand ở giữa */
+.play-button-overlay {
+    position: absolute;
+    /* Định vị tuyệt đối */
+    top: 50%;
+    /* Cách mép trên 50% */
+    left: 50%;
+    /* Cách mép trái 50% */
+    transform: translate(-50%, -50%);
+    /* Dịch chuyển ngược lại 50% kích thước của chính nó để căn giữa hoàn hảo */
+    width: 40px;
+    /* Chiều rộng */
+    height: 40px;
+    /* Chiều cao */
+    background-color: rgba(255, 255, 255, 0.8);
+    /* Màu nền trắng mờ */
+    border-radius: 50%;
+    /* Biến thành hình tròn */
+    display: flex;
+    /* Dùng Flexbox để căn giữa icon bên trong */
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    /* Không cản trở sự kiện chuột */
+    transition: transform var(--transition-speed) ease;
+    /* Hiệu ứng chuyển động mượt mà */
+
+}
+
+/* Định dạng chung cho cả icon play và icon expand */
+.play-icon,
+.expand-icon {
+    position: absolute;
+    /* Định vị tuyệt đối để có thể chồng lên nhau */
+    width: 100%;
+    /* Kích thước 100% so với cha (.play-button-overlay) */
+    height: 100%;
+    transition: opacity var(--transition-speed) ease;
+    /* Hiệu ứng mờ dần/hiện dần */
+}
+
+/* Tạo hình tam giác (biểu tượng play) bằng CSS pseudo-element ::after */
+.play-icon::after {
+    content: '';
+    /* Bắt buộc phải có cho pseudo-element */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-40%, -50%);
+    /* Tinh chỉnh vị trí để căn giữa tam giác */
+    width: 0;
+    height: 0;
+    /* Kỹ thuật tạo tam giác bằng border */
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 18px solid #333;
+    /* Cạnh bên trái tạo thành hình tam giác */
+}
+
+/* Icon expand (phóng to) ban đầu bị ẩn */
+.expand-icon {
+    opacity: 0;
+}
+
+/* Tạo icon expand bằng hai pseudo-elements ::before và ::after */
+.expand-icon::before,
+.expand-icon::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-color: #333;
+    /* Màu viền */
+    border-style: solid;
+    /* Kiểu viền liền */
+}
+
+/* Tạo góc trên bên trái của icon expand */
+.expand-icon::before {
+    top: 16px;
+    left: 16px;
+    border-width: 3px 0 0 3px;
+    /* Chỉ vẽ viền trên và trái */
+}
+
+/* Tạo góc dưới bên phải của icon expand */
+.expand-icon::after {
+    bottom: 16px;
+    right: 16px;
+    border-width: 0 3px 3px 0;
+    /* Chỉ vẽ viền phải và dưới */
+}
+
+/* Khi di chuột vào .gallery-item, ẩn icon play */
+.gallery-item:hover .play-icon {
+    opacity: 0;
+}
+
+/* Khi di chuột vào .gallery-item, hiện icon expand */
+.gallery-item:hover .expand-icon {
+    opacity: 1;
+}
+
+
+/* **************************************************** 
+                    ux/ui Mobile
+========================================================*/
+/* Bắt đầu khối Media Query cho màn hình nhỏ (ví dụ: điện thoại) */
+@media (max-width: 768px) {
+
+    /* .page-wrapper: Thay đổi nền cho phù hợp với giao diện sản phẩm. */
+    .page-wrapper {
+        padding: 0 !important;
+        align-items: flex-start;
+    }
+
+    .gallery-container {
+        /* Điều chỉnh padding */
+        padding: 20px 0;
+        /* thêm width: ; */
+        width: 100%;
+    }
+
+    /* .video-gallery: Thiết lập cuộn ngang cho các story. */
+    .video-gallery {
+        /* Các mục bắt đầu từ bên trái */
+        display: flex;
+
+        justify-content: flex-start;
+        /* Cho phép cuộn ngang nếu nội dung tràn */
+        overflow-x: auto;
+        /* Tạo hiệu ứng cuộn "dính" vào từng mục */
+        scroll-snap-type: x mandatory;
+        /* Đệm trái phải để các mục không bị dính vào cạnh màn hình */
+        padding: 0 20px;
+        /* Ẩn thanh cuộn trên IE, Edge */
+        -ms-overflow-style: none;
+        /* Ẩn thanh cuộn trên Firefox */
+        scrollbar-width: none;
+
+    }
+
+    /* Ẩn thanh cuộn trên Chrome, Safari, Opera */
+    .video-gallery::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* .gallery-item: Tạo bố cục cho story (vòng tròn + tiêu đề bên dưới). */
+    .gallery-item {
+        /* Chiều rộng nhỏ hơn */
+        width: 75px !important;
+        /* Chiều cao bằng chiều rộng để tạo hình vuông */
+        height: 75px !important;
+        border-radius: 50%;
+        /* Viền trong suốt để nền gradient hiển thị qua */
+        border: 2px solid transparent;
+        /* Bo tròn thành hình tròn */
+        border: 3px solid #ccc;
+        /* Thêm viền xám */
+        scroll-snap-align: start;
+        object-fit: cover;
+    }
+
+    /* Ẩn lớp phủ tiêu đề trên mobile */
+    .item-overlay {
+        display: none;
+
+    }
+
+    /* Thu nhỏ nút play trên mobile */
+    .play-button-overlay {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* Thu nhỏ biểu tượng play */
+    .play-icon::after {
+        border-top-width: 8px;
+        border-bottom-width: 8px;
+        border-left-width: 13px;
+    }
+
+    /* Điều chỉnh vị trí và kích thước icon expand */
+    .expand-icon::before {
+        top: 10px;
+        left: 10px;
+        width: 10px;
+        height: 10px;
+    }
+
+    .expand-icon::after {
+        bottom: 10px;
+        right: 10px;
+        width: 10px;
+        height: 10px;
+    }
+}
+
+/* Lớp phủ modal (cửa sổ pop-up) để xem video toàn màn hình */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* THAY ĐỔI 1: Tăng z-index lên một số rất lớn.
+      Điều này đảm bảo lớp modal sẽ nằm TRÊN TẤT CẢ các phần tử khác, kể cả thanh menu.
+    */
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-speed) ease, visibility var(--transition-speed) ease;
+    padding: 10px;
+    /* Thêm padding để video không bị dính vào cạnh màn hình nhỏ */
+    box-sizing: border-box;
+}
+
+/* Lớp .show được thêm bằng JavaScript để hiển thị modal */
+.modal.show {
+    opacity: 1;
+    /* Hiện rõ */
+    visibility: visible;
+    /* Cho phép tương tác */
+}
+
+/* Nội dung bên trong modal (chứa video, nút, ...) */
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: width var(--transition-speed) ease,
+        height var(--transition-speed) ease;
+    /*
+      THAY ĐỔI 2: Giới hạn kích thước tối đa của video.
+      - max-width: Giới hạn chiều rộng, ví dụ 1100px.
+      - max-height: Giới hạn chiều cao, ví dụ 80% chiều cao màn hình.
+      Trình duyệt sẽ tuân theo giới hạn nào bị đạt đến trước, giúp video luôn có kích thước hợp lý.
+    */
+    max-width: 1100px;
+    max-height: 60%;
+    width: 100%;
+    /* Đảm bảo video co lại trên màn hình nhỏ */
+}
+
+/* Thẻ video trong modal */
+#modal-video {
+    width: 100%;
+    height: 80%;
+    border-radius: 15px;
+    display: block;
+    object-fit: cover;
+}
+
+/* Vùng chứa thanh tiến trình của các video */
+.modal-progress-container {
+    position: absolute;
+    /* Định vị tuyệt đối */
+    top: -25px;
+    /* Cách mép trên 10px  calc(100% - 30px) */
+    width: 100%;
+    /* Chiều rộng gần bằng 100%, trừ đi một chút lề */
+    /* left: 15px; */
+    /* Căn lề trái */
+    display: flex;
+    /* Sắp xếp các thanh tiến trình theo hàng ngang */
+    gap: 4px;
+    /* Khoảng cách giữa các thanh */
+    z-index: 1002;
+    /* Nằm trên video nhưng dưới các nút */
+}
+
+/* Mỗi đoạn (segment) của thanh tiến trình, tương ứng với một video */
+.progress-segment {
+    flex: 1;
+    /* Chia đều không gian cho các đoạn */
+    height: 3px;
+    /* Chiều cao thanh */
+    background-color: rgba(255, 255, 255, 0.4);
+    /* Màu nền mờ */
+    border-radius: 3px;
+    /* Bo tròn */
+    overflow: hidden;
+    /* Ẩn phần tiến trình tràn ra */
+
+}
+
+/* Phần "đầy" của thanh tiến trình, thể hiện video đã chạy được bao nhiêu */
+.progress-fill {
+    width: 0%;
+    /* Ban đầu có chiều rộng là 0 */
+    height: 100%;
+    background-color: white;
+    /* Màu trắng cho các video chưa xem hoặc đã xem xong */
+    border-radius: 3px;
+    transition: width 0.1s linear;
+    /* Hiệu ứng điền đầy mượt mà */
+}
+
+/* Đoạn tiến trình của video đang hoạt động sẽ có màu khác */
+.progress-segment.active .progress-fill {
+    background-color: #ff4500;
+    /* Màu cam đỏ */
+}
+
+/* Định dạng chung cho nút đóng và nút chuyển video */
+.modal-close,
+.modal-nav {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.5);
+    /* Nền đen mờ */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    /* Hình tròn */
+    cursor: pointer;
+    z-index: 1001;
+    font-size: 20px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    /* Dùng Flexbox để căn giữa ký tự bên trong */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Vị trí nút đóng */
+.modal-close {
+    top: 10px;
+    right: 0px;
+}
+
+/* Vị trí chung cho các nút điều hướng (trước/sau) */
+.modal-nav {
+    top: 50%;
+    transform: translateY(-50%);
+    /* Căn giữa theo chiều dọc */
+}
+
+/* Nút "Trước" (Previous) */
+.modal-nav.prev {
+    left: 15px;
+}
+
+/* Nút "Sau" (Next) */
+.modal-nav.next {
+    right: 15px;
+}

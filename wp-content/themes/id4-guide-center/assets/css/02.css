@@ -1,0 +1,336 @@
+/* 
+    .gallery-wrapper
+    Dùng làm lớp bọc ngoài cùng cho toàn bộ component. 
+    Nhiệm vụ chính của nó là căn giữa toàn bộ thư viện ảnh vào giữa màn hình 
+    và cung cấp một nền trắng cơ bản cho trang.
+
+*/
+.gallery-wrapper {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f0f1f2;
+    padding: 20px;
+    box-sizing: border-box;
+
+}
+
+/* 
+    .product-gallery-container
+    => Đây là container chính chứa tất cả các thành phần của thư viện ảnh 
+    (như các nút điều khiển, ảnh chính, và danh sách thumbnail). 
+    Nó giới hạn chiều rộng tối đa để giao diện không bị quá rộng trên màn hình lớn.
+*/
+
+
+.product-gallery-container {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    max-width: 1000px;
+}
+
+/* 
+        .gallery-controls
+        Là container chứa các nút điều khiển ở phía trên ảnh chính. 
+        Nó sử dụng display: flex và justify-content: space-between để đẩy nút zoom sang bên trái và cặp mũi tên điều hướng sang bên phải.
+
+*/
+
+
+.gallery-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    width: 100%;
+    /* SỬA LỖI: Đảm bảo container chiếm đủ chiều rộng */
+}
+
+/* 
+    .control-btn
+    Định dạng chung cho tất cả các nút bấm tròn (zoom, trái, phải). 
+    Class này tạo ra hình dạng, bóng đổ, màu sắc, và hiệu ứng khi di chuột qua cho các nút đó
+*/
+
+
+.control-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    font-size: 18px;
+    color: #333;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.control-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* 
+    .nav-arrows
+    Một container nhỏ dùng để nhóm hai nút mũi tên (trái và phải) lại với nhau, 
+    tạo một khoảng cách nhỏ (gap) giữa chúng.
+
+*/
+
+.nav-arrows {
+    display: flex;
+    gap: 12px;
+}
+
+/*  
+    .main-image-wrapper
+    Là lớp bọc trực tiếp cho ảnh sản phẩm chính. 
+    Nó giúp bo góc và đảm bảo các hiệu ứng (như cursor: zoom-in) được áp dụng đúng cách.
+
+*/
+
+.main-image-wrapper {
+    margin-bottom: 25px;
+    cursor: zoom-in;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+
+
+#main-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+/* 
+    .thumbnail-scroll-container
+    Một container đặc biệt dùng để bọc danh sách thumbnail. 
+    Chức năng quan trọng nhất của nó là cho phép cuộn ngang (overflow-x: scroll) 
+    và chứa các đoạn mã để ẩn thanh cuộn của trình duyệt, 
+    đồng thời thay đổi con trỏ chuột để báo hiệu có thể kéo được.
+
+*/
+.thumbnail-scroll-container {
+    overflow-x: scroll;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 10px;
+    cursor: grab;
+    /* SỬA LỖI: Thay đổi con trỏ để báo hiệu có thể kéo */
+    user-select: none;
+    /* Ngăn bôi đen ảnh khi kéo */
+}
+
+
+/* 
+    .thumbnail-scroll-container.active
+        Đây là một trạng thái đặc biệt được thêm vào bằng JavaScript 
+        khi người dùng đang nhấn và kéo chuột trên khu vực thumbnail.
+        Nó đổi con trỏ chuột thành hình bàn tay đang nắm (grabbing) để cung cấp phản hồi trực quan.
+*/
+
+.thumbnail-scroll-container.active {
+    cursor: grabbing;
+    /* Thay đổi con trỏ khi đang kéo */
+}
+
+
+
+.thumbnail-scroll-container::-webkit-scrollbar {
+    display: none;
+}
+
+.thumbnail-scroll-container {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* 
+    .thumbnail-list
+    Là container nằm bên trong .thumbnail-scroll-container, chứa trực tiếp các ảnh thumbnail. 
+    Nó sử dụng display: flex và flex-wrap: nowrap để xếp tất cả các ảnh thumbnail trên một hàng ngang duy nhất.
+*/
+
+.thumbnail-list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 15px;
+    padding: 0 10px;
+}
+
+/* 
+    .thumbnail
+    Định dạng cho từng ảnh thu nhỏ (thumbnail) riêng lẻ. 
+    Nó quy định kích thước, viền trong suốt, bo góc, và các hiệu ứng khi di chuột qu
+*/
+
+.thumbnail {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.3s ease, transform 0.2s ease;
+    padding: 5px;
+    background-color: transparent;
+    flex-shrink: 0;
+    pointer-events: none;
+    /* Ngăn sự kiện kéo mặc định của trình duyệt trên ảnh */
+}
+
+/* 
+    .thumbnail.active
+    Trạng thái được thêm vào thumbnail đang được chọn. 
+    Nó làm cho đường viền của thumbnail đó hiện ra với màu đen để đánh dấu ảnh nào đang tương ứng với ảnh chính.
+
+*/
+
+
+.thumbnail.active {
+    border-color: #000;
+}
+
+.thumbnail:hover {
+    transform: scale(1.05);
+}
+
+
+/* 
+    .lightbox
+    Là lớp phủ toàn màn hình (pop-up) khi xem ảnh lớn. 
+    Ở trạng thái mặc định, nó bị ẩn (display: none). Khi được kích hoạt, 
+    nó sẽ có nền kính mờ (Liquid Glass) nhờ hiệu ứng backdrop-filter: blur().
+*/
+/* .lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.5);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+} */
+
+/* 
+    .lightbox.show
+    Trạng thái được thêm vào .lightbox bằng JavaScript để hiển thị pop-up 
+    lên màn hình bằng cách đổi display thành flex và opacity thành 1.
+*/
+
+
+.lightbox.show {
+    display: flex;
+    opacity: 1;
+}
+
+/* 
+    .lightbox-close
+    Định dạng cho nút dấu "X" để đóng pop-up. 
+    Nó quy định vị trí, kích thước, màu sắc và kiểu dáng của nút này.
+*/
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    font-size: 40px;
+    font-weight: 300;
+    color: #333;
+    cursor: pointer;
+}
+
+
+#lightbox-image {
+    max-width: 90%;
+    max-height: 85%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* 
+    .lightbox-nav-btn
+    Định dạng chung cho hai nút mũi tên điều hướng bên trong pop-up. 
+    Nó tạo ra hình tròn, nền trắng mờ, bóng đổ và hiệu ứng khi di chuột.
+*/
+
+.lightbox-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 24px;
+    color: #333;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s, transform 0.3s;
+    user-select: none;
+}
+
+
+.lightbox-nav-btn:hover {
+    background-color: #fff;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* 
+    .lightbox-nav-btn.prev-lightbox
+    Class này chỉ có một nhiệm vụ: định vị nút mũi tên bên trái trong pop-up (left: 20px).
+*/
+
+.lightbox-nav-btn.prev-lightbox {
+    left: 20px;
+}
+
+/* 
+    .lightbox-nav-btn.next-lightbox
+    Tương tự, class này định vị nút mũi tên bên phải trong pop-up (right: 20px).
+
+*/
+
+.lightbox-nav-btn.next-lightbox {
+    right: 20px;
+}
+
+@media (max-width: 768px) {
+    .thumbnail {
+        width: 70px;
+        height: 70px;
+    }
+
+    .control-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .lightbox-close {
+        top: 15px;
+        right: 20px;
+    }
+
+    .lightbox-nav-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        /* left: 10px;
+                right: 10px; */
+    }
+}

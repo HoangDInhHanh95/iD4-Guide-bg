@@ -1,0 +1,271 @@
+/* --- CÀI ĐẶT CHUNG & BIẾN CSS --- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* mũi tên xuống */
+    --arrow-width: 40px;
+    --arrow-height: 35px;
+    --arrow-bg-color: #f9fdfe;
+    /* màu sắc cho các thành phần */
+    --progress-bar-color: #4e4e4e;
+    --control-icon-color: #a0a0a0;
+    --color-tilet: #02518a;
+    /* font size text */
+    --id4-font-size-title: 2rem;
+    --id4-font-size-title-left: 40px;
+    --font-size-des: 16px;
+    /* mau sắc background */
+    /* background chuẩn */
+    --id4-color-bg-section: #f0f1f2;
+    /* mau xanh nhat */
+    --id4-color-bg-section-2: #f9fdfe;
+    /* font chữ  */
+    --id4-font-family: 'SVN-Effra';
+    /* width 820px */
+    --max-width-section: 820px;
+    --maxw: 1200px;
+    /* background */
+    --id4-border-radius: 28px;
+    /* kích thước card */
+    --size-width-card: 850px;
+}
+
+.id-4-stacktable-guide-slide-container {
+    background-image: url('http://localhost/iD4Center/wp-content/uploads/2025/10/bg05.png');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.id-4-stacktable-guide-slide {
+    font-family: var(--font-family);
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.id-4-stacktable-guide-slide__swiper {
+    width: 100%;
+    overflow: visible;
+    padding-top: var(--space-title);
+}
+
+.id-4-stacktable-guide-slide .swiper-wrapper {
+    will-change: transform;
+}
+
+.id-4-stacktable-guide-slide .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f9f9fa;
+    border-radius: 24px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    /* width: 100%; */
+    max-width: var(--size-width-card);
+    /* height: 562px;462px */
+    height: calc(var(--size-width-card)/2);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    will-change: transform;
+    overflow: hidden;
+}
+
+.id-4-stacktable-guide-slide .swiper-slide .id-4-stacktable-guide-slide__slide-inner {
+    border-radius: 24px;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.id-4-stacktable-guide-slide__slide-text {
+    flex: 1 1 50%;
+    padding: 40px;
+    box-sizing: border-box;
+    color: #333;
+    font-size: 18px;
+    line-height: 1.6;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: justify;
+}
+
+.id-4-stacktable-guide-slide__slide-text strong {
+    font-weight: 600;
+    color: #000;
+}
+
+.id-4-stacktable-guide-slide__slide-image {
+    flex: 1 1 50%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+
+/* CSS MỚI: Định dạng cho thẻ <img> bên trong */
+
+@media (min-width: 768.25px) {
+    .id-4-stacktable-guide-slide__slide-image img {
+        width: 76%;
+        height: 100%;
+        object-fit: contain;
+        margin-left: 12%;
+    }
+}
+
+
+/* ĐÃ XÓA CÁC QUY TẮC :nth-child(n) cho background-image */
+
+.id-4-stacktable-guide-slide__slide-inner {
+    box-sizing: border-box;
+}
+
+.id-4-stacktable-guide-slide__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+    padding: 10px 0;
+}
+
+.id-4-stacktable-guide-slide__pagination.swiper-pagination-bullets {
+    position: static;
+    display: flex;
+    gap: 6px;
+    width: auto;
+}
+
+.id-4-stacktable-guide-slide__pagination .swiper-pagination-bullet {
+    width: 60px;
+    height: 6px;
+    border-radius: 3px;
+    background-color: #d8d8d8;
+    opacity: 1;
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.3s;
+}
+
+.id-4-stacktable-guide-slide__pagination .swiper-pagination-bullet-active {
+    background-color: var(--inactive-bar-color);
+}
+
+.id-4-stacktable-guide-slide__pagination .swiper-pagination-bullet-active::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--progress-bar-color);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation-name: id-4-stacktable-guide-slide-progressFill;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+    animation-duration: var(--id4-autoplay-delay, 5s);
+    animation-play-state: running;
+}
+
+.id-4-stacktable-guide-slide.autoplay-paused .swiper-pagination-bullet-active::after {
+    animation-play-state: paused;
+}
+
+@keyframes id-4-stacktable-guide-slide-progressFill {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.id-4-stacktable-guide-slide__autoplay-control {
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--control-icon-color);
+}
+
+.id-4-stacktable-guide-slide__autoplay-control .id-4-stacktable-guide-slide__icon {
+    display: none;
+}
+
+.id-4-stacktable-guide-slide__autoplay-control.playing .id-4-stacktable-guide-slide__icon--pause {
+    display: block;
+}
+
+.id-4-stacktable-guide-slide__autoplay-control.paused .id-4-stacktable-guide-slide__icon--play {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .id-4-stacktable-guide-slide__slide-image img {
+        width: 100%;
+        object-fit: contain;
+    }
+
+    .id-4-stacktable-guide-slide .swiper-slide {
+        width: 90%;
+        height: auto;
+        min-height: 450px;
+    }
+
+    .id-4-stacktable-guide-slide .swiper-slide .id-4-stacktable-guide-slide__slide-inner {
+        flex-direction: column;
+    }
+
+    .id-4-stacktable-guide-slide__slide-text {
+        flex: 1 1 auto;
+        width: 100%;
+        padding: 24px;
+        font-size: 16px;
+        order: 2;
+        text-align: justify;
+    }
+
+    .id-4-stacktable-guide-slide__slide-image {
+        flex: 1 1 200px;
+        width: 100%;
+        min-height: 180px;
+        order: 1;
+    }
+
+    /* CSS BỔ SUNG CHO PHÂN TRANG VÀ ĐIỀU KHIỂN TRÊN MOBILE/TABLET */
+    .id-4-stacktable-guide-slide__pagination .swiper-pagination-bullet {
+        width: 40px;
+        /* Giảm chiều rộng của thanh tiến trình */
+        height: 5px;
+        /* Giảm chiều cao của thanh tiến trình */
+    }
+
+    .id-4-stacktable-guide-slide__autoplay-control {
+        width: 20px;
+        /* Giảm kích thước vùng chứa nút điều khiển */
+        height: 20px;
+    }
+
+    .id-4-stacktable-guide-slide__autoplay-control svg {
+        width: 14px;
+        /* Giảm kích thước icon SVG */
+        height: 14px;
+    }
+
+    /* KẾT THÚC CSS BỔ SUNG */
+}

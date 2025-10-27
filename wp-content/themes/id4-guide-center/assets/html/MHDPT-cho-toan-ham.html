@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID-4 Stackable Guide</title>
+    <style>
+        /* CSS Reset và Styles cơ bản */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* --- Bố cục chính --- */
+        .id4-MHDPT-all-on-4-section {
+            padding: 60px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f8f9fa; /* Thêm màu nền nhạt để nổi bật nội dung */
+        }
+
+        .id4-MHDPT-all-on-4-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* --- Flexbox Container Chính (sắp xếp theo chiều dọc) --- */
+        .id4-MHDPT-all-on-4-content-wrapper {
+            display: flex;
+            flex-direction: column; /* Sắp xếp các tầng theo chiều dọc */
+            align-items: center; /* Căn giữa các tầng theo chiều ngang */
+            gap: 30px; /* Khoảng cách giữa các tầng */
+        }
+
+        /* --- Tầng trên: Heading và Description --- */
+        .id4-MHDPT-all-on-4-top-content {
+            display: flex;
+            align-items: flex-start; /* Căn các item theo đỉnh */
+            gap: 40px; /* Khoảng cách giữa heading và description */
+            width: 100%;
+        }
+
+        .id4-MHDPT-all-on-4-main-heading,
+        .id4-MHDPT-all-on-4-description {
+            flex: 1; /* Chia không gian 50-50 */
+        }
+
+        /* --- Định dạng văn bản --- */
+        .id4-MHDPT-all-on-4-main-heading {
+            font-size: 48px;
+            font-weight: bold;
+            color: #0077c8;
+            line-height: 1.2;
+        }
+        
+        .id4-MHDPT-all-on-4-description {
+            font-size: 16px;
+            color: #333;
+            padding-top: 5px; /* Căn chỉnh nhẹ với heading */
+        }
+
+        /* Tầng giữa: Sub-heading */
+        .id4-MHDPT-all-on-4-sub-heading {
+            font-size: 32px;
+            font-weight: 600;
+            color: #333;
+            letter-spacing: 1px;
+            text-align: center; /* Luôn căn giữa */
+        }
+
+        /* Tầng dưới: Hình ảnh */
+        .id4-MHDPT-all-on-4-image-content {
+            width: 60%; /* Giới hạn chiều rộng của khối ảnh */
+            margin-top: 20px;
+        }
+
+        .id4-MHDPT-all-on-4-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- Reponsive Design --- */
+        
+        /* Tablet */
+        @media (max-width: 992px) {
+            .id4-MHDPT-all-on-4-main-heading {
+                font-size: 40px;
+            }
+            .id4-MHDPT-all-on-4-sub-heading {
+                font-size: 28px;
+            }
+            .id4-MHDPT-all-on-4-image-content {
+                width: 80%;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .id4-MHDPT-all-on-4-section {
+                padding: 40px 15px;
+            }
+
+            /* Trên mobile, tầng trên sẽ xếp dọc */
+            .id4-MHDPT-all-on-4-top-content {
+                flex-direction: column;
+                align-items: center; /* Căn giữa */
+                text-align: center; /* Căn giữa chữ */
+                gap: 20px;
+            }
+            
+            .id4-MHDPT-all-on-4-main-heading {
+                font-size: 32px;
+            }
+
+            .id4-MHDPT-all-on-4-sub-heading {
+                font-size: 24px;
+                margin-top: 20px;
+            }
+
+            .id4-MHDPT-all-on-4-image-content {
+                width: 100%; /* Chiếm toàn bộ chiều rộng */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="id4-MHDPT-all-on-4-section">
+        <div class="id4-MHDPT-all-on-4-container">
+            <div class="id4-MHDPT-all-on-4-content-wrapper">
+    
+                <div class="id4-MHDPT-all-on-4-top-content">
+                    <h1 class="id4-MHDPT-all-on-4-main-heading">Máng hướng dẫn phẫu thuật cho bệnh nhân toàn hàm</h1>
+                    <p class="id4-MHDPT-all-on-4-description">
+                        ID-4 Stackable GUIDE là giải pháp phẫu thuật qua máng hướng dẫn hàng đầu để nha sĩ phẫu thuật All-on-X một cách nhanh chóng, an toàn và hiệu quả, được sản xuất bằng công nghệ kĩ thuật số hiện đại và chính xác. Máng hướng dẫn gồm nhiều thành phần: máng hướng dẫn cố định máng ha mào xương, máng ha mào xương, máng hướng dẫn phẫu thuật, cầu răng Index lấy dấu vị trí Implant – ghi dấu cắn, cầu răng tạm tức thì. Trong hầu hết các trường hợp, nha sĩ chỉ cần cung cấp phim CBCT, mẫu hàm thạch cao (hoặc file STL scan trong miệng) và dấu ghi tương quan khớp cắn 2 hàm chính xác.
+                    </p>
+                </div>
+
+                <h2 class="id4-MHDPT-all-on-4-sub-heading">ID – 4 STACKABLE GUIDE</h2>
+    
+                <div class="id4-MHDPT-all-on-4-image-content">
+                    <img src="http://localhost/iD4Center/wp-content/uploads/2025/09/MHDPT-stackble-guide@4x.png"
+                        alt="ID-4 Stackable Guide Model" class="id4-MHDPT-all-on-4-image">
+                </div>
+    
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

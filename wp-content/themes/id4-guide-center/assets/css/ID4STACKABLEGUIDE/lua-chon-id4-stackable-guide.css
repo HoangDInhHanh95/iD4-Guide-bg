@@ -1,0 +1,243 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --id-height-top-bar: 60px;
+
+    /* mũi tên xuống */
+    --arrow-width: 40px;
+    --arrow-height: 35px;
+    --arrow-bg-color: #f9fdfe;
+
+    /* màu sắc cho các thành phần */
+    --progress-bar-color: #333;
+    --control-icon-color: #a0a0a0;
+    --color-tilet: #02518a;
+
+    /* font size text */
+    --id4-font-size-title: 2rem;
+    --id4-font-size-title-left: 40px;
+    --font-size-des: 16px;
+
+    /* mau sắc background */
+    /* background chuẩn */
+    --id4-color-bg-section: #f0f1f2;
+
+    /* mau xanh nhat  ebf3ff*/
+    --id4-color-bg-section-2: #f9fdfe;
+    --id4-color-bg-section-3: #ebf3ff;
+
+    /* font chữ  */
+    --id4-font-family: "SVN-Effra";
+
+    /* width 820px */
+    --max-width-section: 820px;
+
+    --maxw: 1200px;
+
+    /* chuyên động mượt */
+    --transition-speed: 0.3s;
+
+    /* border radius */
+    --id4-border-radius: 28px;
+
+    --progress-bar-color: #333;
+    --inactive-bar-color: #d8d8d8;
+    --control-icon-color: #a0a0a0;
+}
+
+/* --- BỘ BAO BỌC TRANG DEMO --- */
+/* Các style trước đây của thẻ BODY đã được chuyển vào đây  f9fdfe*/
+
+.LDC-id4-stacktable-guide-page-wrapper {
+    font-family: var(--id4-font-family);
+    background-color: var(--id4-color-bg-section-2);
+    background-size: cover;
+    background-position: center;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* --- PHẦN CODE CỦA COMPONENT GIỮ NGUYÊN --- */
+
+.LDC-id4-stacktable-guide-video-section-container {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+}
+
+.LDC-id4-stacktable-guide-video-main-title {
+    color: var(--color-tilet);
+    font-size: var(--id4-font-size-title);
+    font-weight: 700;
+    margin-bottom: 24px;
+    /* text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); */
+}
+
+.LDC-id4-stacktable-guide-custom-video-player {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.LDC-id4-stacktable-guide-video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    background-color: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.LDC-id4-stacktable-guide-video-wrapper video,
+.LDC-id4-stacktable-guide-video-wrapper .LDC-id4-stacktable-guide-video-thumbnail {
+    position: absolute;
+    transition: opacity 0.3s ease;
+}
+
+/* Class riêng cho thumbnail để tùy chỉnh */
+
+.LDC-id4-stacktable-guide-video-thumbnail {
+    /* CHỈNH SỬA Ở ĐÂY: Thay đổi các giá trị để điều chỉnh kích thước và vị trí */
+    width: 50%;
+    height: 50%;
+    top: 50%;
+    left: 50%;
+    object-fit: cover;
+    border-radius: 8px;
+    transform: translate(-50%, -50%);
+}
+
+/* TẠO LỚP BACKGROUND MỜ PHỦ ĐẦY (FULL) */
+
+.LDC-id4-stacktable-guide-video-thumbnail::before {
+    content: "";
+    /* Bắt buộc phải có cho phần tử giả */
+    position: absolute;
+    /* Đảm bảo phần tử giả phủ đầy 100% kích thước của phần tử cha */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Thiết lập màu nền hoặc hình ảnh nền. Ở đây ta dùng màu đen hơi trong suốt */
+
+    /* Áp dụng hiệu ứng mờ cho lớp nền này */
+    filter: blur(10px);
+    /* Điều chỉnh giá trị 10px để thay đổi độ mờ */
+    /* Đảm bảo lớp mờ nằm dưới nội dung chính của hình thu nhỏ */
+    z-index: -1;
+    /* 1. Thêm màu nền hơi trong suốt để thấy hiệu ứng */
+    background-color: rgba(255, 255, 255, 0.2);
+    /* 2. Thêm hiệu ứng mờ (blur) vào nền của phần tử */
+    backdrop-filter: blur(5px);
+    /* Điều chỉnh giá trị '5px' để thay đổi độ mờ */
+    /* Thuộc tính dự phòng cho trình duyệt cũ (đã lỗi thời) */
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.LDC-id4-stacktable-guide-video-wrapper video {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.LDC-id4-stacktable-guide-video-wrapper video:focus {
+    outline: none;
+}
+
+.LDC-id4-stacktable-guide-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.LDC-id4-stacktable-guide-play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    z-index: 10;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.LDC-id4-stacktable-guide-play-button:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.LDC-id4-stacktable-guide-play-button-icon {
+    width: 40%;
+    height: 40%;
+    fill: #ffffff;
+    margin-left: 5px;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
+    z-index: 999;
+}
+
+.LDC-id4-stacktable-guide-video-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.LDC-id4-stacktable-guide-modal-content {
+    position: relative;
+    width: 95%;
+    max-width: 800px;
+}
+
+.LDC-id4-stacktable-guide-close-modal-button {
+    position: absolute;
+    top: -35px;
+    right: 0px;
+    color: #ffffff;
+    font-size: 35px;
+    font-weight: bold;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 1001;
+}
+
+@media (max-width: 767px) {
+    .LDC-id4-stacktable-guide-video-main-title {
+        font-size: 22px;
+    }
+
+    .LDC-id4-stacktable-guide-play-button {
+        width: 70px;
+        height: 70px;
+    }
+}

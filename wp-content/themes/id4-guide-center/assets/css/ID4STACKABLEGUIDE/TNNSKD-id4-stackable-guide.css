@@ -1,0 +1,220 @@
+/* --- BỘ BAO BỌC TRANG DEMO --- */
+/* Các style trước đây của thẻ BODY đã được chuyển vào đây  f9fdfe*/
+
+.TNNSKD-id4-stackable-guide-page-wrapper {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+        Arial, sans-serif;
+    background-color: #f9fdfe;
+    background-size: cover;
+    background-position: center;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* --- PHẦN CODE CỦA COMPONENT GIỮ NGUYÊN --- */
+
+.TNNSKD-id4-stackable-guide-video-section-container {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+}
+
+.TNNSKD-id4-stackable-guide-video-main-title {
+    color: #0d2a4e;
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.TNNSKD-id4-stackable-guide-custom-video-player {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.TNNSKD-id4-stackable-guide-video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    background-color: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.TNNSKD-id4-stackable-guide-video-wrapper video,
+.TNNSKD-id4-stackable-guide-video-wrapper .TNNSKD-id4-stackable-guide-video-thumbnail {
+    position: absolute;
+    transition: opacity 0.3s ease;
+}
+
+/* Class riêng cho thumbnail để tùy chỉnh */
+
+.TNNSKD-id4-stackable-guide-video-thumbnail {
+    /* CHỈNH SỬA Ở ĐÂY: Thay đổi các giá trị để điều chỉnh kích thước và vị trí */
+    width: 100%;
+    height: 100%;
+    top: 50%;
+    left: 50%;
+    object-fit: cover;
+    border-radius: 8px;
+    transform: translate(-50%, -50%);
+}
+
+/* TẠO LỚP BACKGROUND MỜ PHỦ ĐẦY (FULL) */
+
+.TNNSKD-id4-stackable-guide-video-thumbnail::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    filter: blur(10px);
+    z-index: -1;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.TNNSKD-id4-stackable-guide-video-wrapper video {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.TNNSKD-id4-stackable-guide-video-wrapper video:focus {
+    outline: none;
+}
+
+.TNNSKD-id4-stackable-guide-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.TNNSKD-id4-stackable-guide-play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    z-index: 10;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.TNNSKD-id4-stackable-guide-play-button:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.TNNSKD-id4-stackable-guide-play-button-icon {
+    width: 40%;
+    height: 40%;
+    fill: #ffffff !important;
+    margin-left: 5px;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
+}
+
+/* start */
+/* Ưu tiên lớp nút và đảm bảo nằm trên thumbnail */
+.TNNSKD-id4-stackable-guide-video-thumbnail {
+    z-index: 1;
+}
+
+.TNNSKD-id4-stackable-guide-play-button {
+    z-index: 20;
+    position: absolute;
+}
+
+/* Ẩn icon cũ (SVG/img/font) nếu có, để không bị chồng 2 biểu tượng */
+.TNNSKD-id4-stackable-guide-play-button .TNNSKD-id4-stackable-guide-play-button-icon {
+    display: none;
+}
+
+/* Vẽ mũi tên trắng bằng ::after */
+.TNNSKD-id4-stackable-guide-play-button::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    /* kích thước mũi tên */
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+    border-left: 22px solid #fff;
+    /* MÀU TRẮNG */
+    /* căn giữa trong hình tròn (dịch 1 chút sang trái để nhìn cân) */
+    left: 50%;
+    top: 50%;
+    transform: translate(-40%, -50%);
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .4));
+}
+
+
+/* end */
+
+
+.TNNSKD-id4-stackable-guide-video-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.TNNSKD-id4-stackable-guide-modal-content {
+    position: relative;
+    width: 95%;
+    max-width: 800px;
+}
+
+.TNNSKD-id4-stackable-guide-close-modal-button {
+    position: absolute;
+    top: -35px;
+    right: 0px;
+    color: #ffffff;
+    font-size: 35px;
+    font-weight: bold;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 1001;
+}
+
+@media (max-width: 767px) {
+    .TNNSKD-id4-stackable-guide-video-main-title {
+        font-size: 22px;
+    }
+
+    .TNNSKD-id4-stackable-guide-play-button {
+        width: 70px;
+        height: 70px;
+    }
+}

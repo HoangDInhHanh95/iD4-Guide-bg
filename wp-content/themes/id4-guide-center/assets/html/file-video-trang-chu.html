@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Video Gallery</title>
+    <style>
+        /* Biến CSS (CSS Variables) để dễ dàng quản lý và tái sử dụng các giá trị */
+        :root {
+            /* Tốc độ chuyển đổi hiệu ứng, được sử dụng cho các animation */
+            --transition-speed: 0.3s;
+        }
+
+        /* Thiết lập lại các giá trị mặc định của trình duyệt cho html và body */
+        html,
+        body {
+            margin: 0;
+            /* Xóa lề mặc định */
+            padding: 0;
+            /* Xóa đệm mặc định */
+            height: 100%;
+            /* Đặt chiều cao 100% để các phần tử con có thể sử dụng chiều cao tương đối */
+        }
+
+        /* Lớp bao bọc toàn bộ trang, dùng để căn giữa nội dung */
+        .page-wrapper {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            /* Sử dụng font hệ thống để có giao diện tự nhiên trên mọi HĐH */
+            background-color: #f0f0f0;   /* Màu nền xám nhạt cho trang */
+            padding: 50px 0;  /* Đệm trên và dưới 50px */
+            display: flex;       /* Sử dụng Flexbox để căn chỉnh nội dung */
+            justify-content: center; /* Căn giữa nội dung theo chiều ngang */
+            align-items: center; /* Căn giữa nội dung theo chiều dọc */
+            min-height: 100vh; /* Chiều cao tối thiểu bằng chiều cao của màn hình */ 
+            box-sizing: border-box; /* Đảm bảo padding không làm tăng kích thước của phần tử */
+            
+        }
+
+        /* Vùng chứa bộ sưu tập video */
+        .gallery-container {
+            width: 100%; /* Chiếm toàn bộ chiều rộng của phần tử cha */
+            max-width: 1400px; /* Chiều rộng tối đa là 1400px */
+            padding: 20px;  /* Đệm 20px xung quanh */
+            box-sizing: border-box;  /* Đảm bảo padding không làm tăng kích thước */
+           
+        }
+
+        /* Danh sách (ul) chứa các video */
+        .video-gallery {
+            display: flex; /* Sắp xếp các video theo hàng ngang */
+            justify-content: center; /* Căn giữa các video trong hàng */
+            gap: 15px;  /* Khoảng cách 15px giữa các video */
+            list-style: none; /* Xóa dấu chấm đầu dòng của danh sách */
+            padding: 0;  /* Xóa đệm mặc định */
+            margin: 0; /* Xóa lề mặc định */
+        }
+
+        /* Từng mục (li) trong bộ sưu tập */
+        .gallery-item {
+            position: relative;  /* Dùng để định vị các phần tử con bên trong */
+            width: 125px;  /* Chiều rộng cố định */
+            height: 250px; /* Chiều cao cố định */
+            border-radius: 12px;  /* Bo tròn các góc */
+            overflow: hidden; /* Ẩn bất kỳ nội dung nào tràn ra ngoài */
+            cursor: pointer;    /* Biến con trỏ thành hình bàn tay khi di chuột vào */
+            transition: transform var(--transition-speed) ease; /* Hiệu ứng chuyển động mượt mà khi thay đổi kích thước */
+            flex-shrink: 0; /* Ngăn không cho mục bị co lại khi không đủ không gian */
+             
+        }
+
+        /* Hiệu ứng khi di chuột vào một mục video */
+        .gallery-item:hover {
+            transform: scale(1.01); /* Phóng to mục lên 5% */
+        }
+
+        /* Thẻ video bên trong mỗi mục */
+        .gallery-item video {
+            width: 100%; /* Chiều rộng bằng mục chứa nó */
+            height: 100%; /* Chiều cao bằng mục chứa nó */
+            object-fit: cover;  /* Video sẽ được cắt để lấp đầy khung mà không bị méo hình */
+        }
+
+        /* Lớp phủ chứa tiêu đề video ở dưới cùng */
+        .item-overlay {
+            position: absolute; /* Định vị tuyệt đối so với .gallery-item */
+            bottom: 0; /* Nằm ở dưới cùng */
+            left: 0;    /* Nằm ở bên trái */
+            width: 100%;  /* Chiều rộng 100% */
+            padding: 20px 15px 15px;    /* Đệm bên trong */
+            color: white;  /* Màu chữ trắng */
+            font-weight: bold;  /* Chữ đậm */
+            font-size: 1.1em;  /* Kích thước chữ */
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);  /* Hiệu ứng gradient mờ dần từ dưới lên */
+            text-align: left;  /* Căn chữ sang trái */
+            pointer-events: none; /* Lớp phủ này không cản trở việc click chuột vào video */
+        }
+
+        /* Lớp phủ chứa nút play/expand ở giữa */
+        .play-button-overlay {
+            position: absolute;  /* Định vị tuyệt đối */
+            top: 50%;  /* Cách mép trên 50% */
+            left: 50%;  /* Cách mép trái 50% */
+            transform: translate(-50%, -50%);  /* Dịch chuyển ngược lại 50% kích thước của chính nó để căn giữa hoàn hảo */
+            width: 60px;    /* Chiều rộng */
+            height: 60px;   /* Chiều cao */
+            background-color: rgba(255, 255, 255, 0.8); /* Màu nền trắng mờ */
+            border-radius: 50%; /* Biến thành hình tròn */
+            display: flex;
+            /* Dùng Flexbox để căn giữa icon bên trong */
+            justify-content: center;
+            align-items: center;
+            pointer-events: none; /* Không cản trở sự kiện chuột */ 
+            transition: transform var(--transition-speed) ease; /* Hiệu ứng chuyển động mượt mà */
+            
+        }
+
+        /* Định dạng chung cho cả icon play và icon expand */
+        .play-icon,
+        .expand-icon {
+            position: absolute; /* Định vị tuyệt đối để có thể chồng lên nhau */
+            width: 100%;  /* Kích thước 100% so với cha (.play-button-overlay) */
+            height: 100%;
+            transition: opacity var(--transition-speed) ease;  /* Hiệu ứng mờ dần/hiện dần */
+        }
+
+        /* Tạo hình tam giác (biểu tượng play) bằng CSS pseudo-element ::after */
+        .play-icon::after {
+            content: '';  /* Bắt buộc phải có cho pseudo-element */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-40%, -50%); /* Tinh chỉnh vị trí để căn giữa tam giác */
+            width: 0;
+            height: 0;
+            /* Kỹ thuật tạo tam giác bằng border */
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            border-left: 20px solid #333;
+            /* Cạnh bên trái tạo thành hình tam giác */
+        }
+
+        /* Icon expand (phóng to) ban đầu bị ẩn */
+        .expand-icon {
+            opacity: 0;
+        }
+
+        /* Tạo icon expand bằng hai pseudo-elements ::before và ::after */
+        .expand-icon::before,
+        .expand-icon::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-color: #333;  /* Màu viền */
+            border-style: solid;   /* Kiểu viền liền */          
+        }
+
+        /* Tạo góc trên bên trái của icon expand */
+        .expand-icon::before {
+            top: 16px;
+            left: 16px;
+            border-width: 3px 0 0 3px; /* Chỉ vẽ viền trên và trái */ 
+        }
+
+        /* Tạo góc dưới bên phải của icon expand */
+        .expand-icon::after {
+            bottom: 16px;
+            right: 16px;
+            border-width: 0 3px 3px 0;
+            /* Chỉ vẽ viền phải và dưới */
+        }
+
+        /* Khi di chuột vào .gallery-item, ẩn icon play */
+        .gallery-item:hover .play-icon {
+            opacity: 0;
+        }
+
+        /* Khi di chuột vào .gallery-item, hiện icon expand */
+        .gallery-item:hover .expand-icon {
+            opacity: 1;
+        }
+
+        /* Bắt đầu khối Media Query cho màn hình nhỏ (ví dụ: điện thoại) */
+        @media (max-width: 768px) {
+            .gallery-container {
+                padding: 20px 0;
+                /* Điều chỉnh padding */
+            }
+
+            .video-gallery {
+                justify-content: flex-start;
+                /* Các mục bắt đầu từ bên trái */
+                overflow-x: auto;
+                /* Cho phép cuộn ngang nếu nội dung tràn */
+                scroll-snap-type: x mandatory;
+                /* Tạo hiệu ứng cuộn "dính" vào từng mục */
+                padding: 0 20px;
+                /* Đệm trái phải để các mục không bị dính vào cạnh màn hình */
+                -ms-overflow-style: none;
+                /* Ẩn thanh cuộn trên IE, Edge */
+                scrollbar-width: none;
+                /* Ẩn thanh cuộn trên Firefox */
+            }
+
+            /* Ẩn thanh cuộn trên Chrome, Safari, Opera */
+            .video-gallery::-webkit-scrollbar {
+                display: none;
+            }
+
+            /* Thay đổi giao diện các mục video trên mobile */
+            .gallery-item {
+                width: 90px;
+                /* Chiều rộng nhỏ hơn */
+                height: 90px;
+                /* Chiều cao bằng chiều rộng để tạo hình vuông */
+                border-radius: 50%;
+                /* Bo tròn thành hình tròn */
+                border: 3px solid #ccc;
+                /* Thêm viền xám */
+                scroll-snap-align: start;
+                /* Căn chỉnh mục vào đầu khu vực cuộn */
+            }
+
+            /* Ẩn lớp phủ tiêu đề trên mobile */
+            .item-overlay {
+                display: none;
+            }
+
+            /* Thu nhỏ nút play trên mobile */
+            .play-button-overlay {
+                width: 40px;
+                height: 40px;
+            }
+
+            /* Thu nhỏ biểu tượng play */
+            .play-icon::after {
+                border-top-width: 8px;
+                border-bottom-width: 8px;
+                border-left-width: 13px;
+            }
+
+            /* Điều chỉnh vị trí và kích thước icon expand */
+            .expand-icon::before {
+                top: 10px;
+                left: 10px;
+                width: 10px;
+                height: 10px;
+            }
+
+            .expand-icon::after {
+                bottom: 10px;
+                right: 10px;
+                width: 10px;
+                height: 10px;
+            }
+        }
+
+        /* Lớp phủ modal (cửa sổ pop-up) để xem video toàn màn hình */
+        .modal {
+            position: fixed;
+            /* Cố định vị trí trên màn hình, không bị cuộn theo trang */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            /* Nền đen mờ */
+            display: flex;
+            /* Dùng Flexbox để căn giữa nội dung modal */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            /* Đảm bảo modal nằm trên các phần tử khác */
+            opacity: 0;
+            /* Ban đầu trong suốt */
+            visibility: hidden;
+            /* Ban đầu bị ẩn hoàn toàn */
+            transition: opacity var(--transition-speed) ease, visibility var(--transition-speed) ease;
+            /* Hiệu ứng mờ dần */
+        }
+
+        /* Lớp .show được thêm bằng JavaScript để hiển thị modal */
+        .modal.show {
+            opacity: 1;
+            /* Hiện rõ */
+            visibility: visible;
+            /* Cho phép tương tác */
+        }
+
+        /* Nội dung bên trong modal (chứa video, nút, ...) */
+        .modal-content {
+            position: relative;
+            /* Dùng để định vị các nút bên trong */
+            display: flex;
+            flex-direction: column;
+            /* Sắp xếp các phần tử con theo chiều dọc */
+            transition: width var(--transition-speed) ease, height var(--transition-speed) ease;
+            /* Hiệu ứng chuyển động khi thay đổi kích thước */
+            max-width: 95vw;
+            /* Chiều rộng tối đa là 95% chiều rộng viewport */
+            max-height: 95vh;
+            /* Chiều cao tối đa là 95% chiều cao viewport */
+        }
+
+        /* Thẻ video trong modal */
+        #modal-video {
+            width: 100%;
+            /* Chiếm toàn bộ chiều rộng của .modal-content */
+            height: 100%;
+            /* Chiếm toàn bộ chiều cao của .modal-content */
+            border-radius: 15px;
+            /* Bo góc video */
+            display: block;
+            /* Loại bỏ khoảng trống thừa bên dưới video */
+        }
+
+        /* Vùng chứa thanh tiến trình của các video */
+        .modal-progress-container {
+            position: absolute;
+            /* Định vị tuyệt đối */
+            top: 10px;
+            /* Cách mép trên 10px */
+            width: calc(100% - 30px);
+            /* Chiều rộng gần bằng 100%, trừ đi một chút lề */
+            left: 15px;
+            /* Căn lề trái */
+            display: flex;
+            /* Sắp xếp các thanh tiến trình theo hàng ngang */
+            gap: 4px;
+            /* Khoảng cách giữa các thanh */
+            z-index: 1002;
+            /* Nằm trên video nhưng dưới các nút */
+        }
+
+        /* Mỗi đoạn (segment) của thanh tiến trình, tương ứng với một video */
+        .progress-segment {
+            flex: 1;
+            /* Chia đều không gian cho các đoạn */
+            height: 3px;
+            /* Chiều cao thanh */
+            background-color: rgba(255, 255, 255, 0.4);
+            /* Màu nền mờ */
+            border-radius: 3px;
+            /* Bo tròn */
+            overflow: hidden;
+            /* Ẩn phần tiến trình tràn ra */
+        }
+
+        /* Phần "đầy" của thanh tiến trình, thể hiện video đã chạy được bao nhiêu */
+        .progress-fill {
+            width: 0%;
+            /* Ban đầu có chiều rộng là 0 */
+            height: 100%;
+            background-color: white;
+            /* Màu trắng cho các video chưa xem hoặc đã xem xong */
+            border-radius: 3px;
+            transition: width 0.1s linear;
+            /* Hiệu ứng điền đầy mượt mà */
+        }
+
+        /* Đoạn tiến trình của video đang hoạt động sẽ có màu khác */
+        .progress-segment.active .progress-fill {
+            background-color: #ff4500;
+            /* Màu cam đỏ */
+        }
+
+        /* Định dạng chung cho nút đóng và nút chuyển video */
+        .modal-close,
+        .modal-nav {
+            position: absolute;
+            background-color: rgba(0, 0, 0, 0.5);
+            /* Nền đen mờ */
+            color: white;
+            border: none;
+            border-radius: 50%;
+            /* Hình tròn */
+            cursor: pointer;
+            z-index: 1001;
+            /* Nằm trên video */
+            font-size: 20px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            /* Dùng Flexbox để căn giữa ký tự bên trong */
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Vị trí nút đóng */
+        .modal-close {
+            top: 25px;
+            right: 15px;
+        }
+
+        /* Vị trí chung cho các nút điều hướng (trước/sau) */
+        .modal-nav {
+            top: 50%;
+            transform: translateY(-50%);
+            /* Căn giữa theo chiều dọc */
+        }
+
+        /* Nút "Trước" (Previous) */
+        .modal-nav.prev {
+            left: 15px;
+        }
+
+        /* Nút "Sau" (Next) */
+        .modal-nav.next {
+            right: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+        <div class="gallery-container">
+            <ul class="video-gallery">
+            </ul>
+        </div>
+
+        <div id="video-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-progress-container">
+                </div>
+                <video id="modal-video" controls autoplay></video>
+                <button class="modal-close" onclick="closeModal()" aria-label="Đóng cửa sổ video">×</button>
+                <button class="modal-nav prev" onclick="showPrevVideo()" aria-label="Xem video trước">&#10094;</button>
+                <button class="modal-nav next" onclick="showNextVideo()"
+                    aria-label="Xem video tiếp theo">&#10095;</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Hằng số chứa link video, được sử dụng lặp lại cho các mục demo
+        const videoLink = "https://stories.join-stories.com/asus-hq/ec4c7026-99a2-4813-b330-f2e863f34f76/story.mp4";
+
+        // Mảng chứa dữ liệu của các video (ảnh thumb, video đầy đủ, tiêu đề)
+        const videoData = [{
+            thumb: videoLink,
+            full: videoLink,
+            title: "Inside the Box 🔒"
+        }, {
+            thumb: videoLink,
+            full: videoLink,
+            title: "Feel the design"
+        }, {
+            thumb: videoLink,
+            full: videoLink,
+            title: "Motion Brief ♾️"
+        }, {
+            thumb: videoLink,
+            full: videoLink,
+            title: "Watch the film"
+        }, {
+            thumb: videoLink,
+            full: videoLink,
+            title: "Styled with Beige 🏃"
+        }, {
+            thumb: videoLink,
+            full: videoLink,
+            title: "Cool with Gray 🏃"
+        }, {
+            thumb: videoLink,
+            full: videoLink,
+            title: "More Features"
+        }];
+
+        // Lấy các phần tử DOM cần thiết và gán vào các biến để dễ truy cập
+        const gallery = document.querySelector('.video-gallery');
+        const modal = document.getElementById('video-modal');
+        const modalContent = document.querySelector('.modal-content');
+        const modalVideo = document.getElementById('modal-video');
+        const progressContainer = document.querySelector('.modal-progress-container');
+        const galleryContainer = document.querySelector('.gallery-container');
+        // Biến để theo dõi chỉ số của video đang được phát trong modal
+        let currentVideoIndex = 0;
+
+        // Hàm để tạo các mục video trong bộ sưu tập dựa trên mảng videoData
+        function createGalleryItems() {
+            // Lặp qua mỗi đối tượng trong mảng videoData
+            videoData.forEach((data, index) => {
+                // Tạo một phần tử <li> cho mỗi video
+                const item = document.createElement('li');
+                item.className = 'gallery-item';
+                // Lưu chỉ số (index) vào thuộc tính data-index để xác định video nào được click
+                item.setAttribute('data-index', index);
+
+                // Tạo phần tử <video> cho thumbnail
+                const video = document.createElement('video');
+                // Thêm '#t=0.5' để trình duyệt tải frame đầu tiên làm thumbnail
+                video.src = data.thumb + '#t=0.5';
+                video.muted = true; // Tắt tiếng video thumbnail
+                video.loop = true; // Lặp lại video
+                video.playsInline = true; // Cho phép video phát trực tiếp trên iOS thay vì toàn màn hình
+                video.preload = "metadata"; // Chỉ tải thông tin metadata (kích thước, thời lượng) để tiết kiệm băng thông
+
+                // Tự động phát video đầu tiên trong bộ sưu tập
+                if (index === 0) {
+                    video.autoplay = true;
+                }
+
+                // Tạo lớp phủ chứa tiêu đề
+                const textOverlay = document.createElement('div');
+                textOverlay.className = 'item-overlay';
+                textOverlay.innerHTML = data.title;
+
+                // Tạo lớp phủ chứa nút play/expand
+                const playButton = document.createElement('div');
+                playButton.className = 'play-button-overlay';
+                playButton.innerHTML = `<div class="play-icon"></div><div class="expand-icon"></div>`;
+
+                // Gắn các phần tử con vào mục <li>
+                item.append(video, playButton, textOverlay);
+                // Gắn mục <li> vào danh sách .video-gallery
+                gallery.appendChild(item);
+
+                // Tạo một đoạn thanh tiến trình cho mỗi video
+                const progressSegment = document.createElement('div');
+                progressSegment.className = 'progress-segment';
+                progressSegment.innerHTML = `<div class="progress-fill"></div>`;
+                // Gắn đoạn tiến trình vào vùng chứa trong modal
+                progressContainer.appendChild(progressSegment);
+            });
+        }
+
+        // Hàm thay đổi kích thước của modal để vừa với tỷ lệ của video
+        function resizeModalToFitVideo() {
+            // Lấy tỷ lệ khung hình của video (chiều rộng / chiều cao)
+            const videoRatio = modalVideo.videoWidth / modalVideo.videoHeight;
+            // Tính toán chiều cao và chiều rộng tối đa cho phép (95% màn hình)
+            const screenHeight = window.innerHeight * 0.95;
+            const screenWidth = window.innerWidth * 0.95;
+            // Tính toán kích thước mới dựa trên chiều rộng tối đa
+            let newWidth = screenWidth;
+            let newHeight = newWidth / videoRatio;
+            // Nếu chiều cao mới vượt quá giới hạn, tính lại kích thước dựa trên chiều cao tối đa
+            if (newHeight > screenHeight) {
+                newHeight = screenHeight;
+                newWidth = newHeight * videoRatio;
+            }
+            // Áp dụng kích thước mới cho nội dung modal
+            modalContent.style.width = `${newWidth}px`;
+            modalContent.style.height = `${newHeight}px`;
+        }
+
+        // Hàm cập nhật thanh tiến trình khi video trong modal đang phát
+        function updateProgressBar() {
+            // Tính toán phần trăm thời gian đã phát
+            const percent = (modalVideo.currentTime / modalVideo.duration) * 100;
+            // Lấy tất cả các thanh "đầy" của tiến trình
+            const progressFills = document.querySelectorAll('.progress-fill');
+            // Cập nhật chiều rộng của thanh tiến trình tương ứng với video đang phát
+            if (progressFills[currentVideoIndex]) {
+                progressFills[currentVideoIndex].style.width = `${percent}%`;
+            }
+        }
+
+        // Hàm mở modal và phát video được chọn
+        function openModal(index) {
+            // Cập nhật chỉ số video hiện tại
+            currentVideoIndex = index;
+            // Đặt nguồn cho video trong modal
+            modalVideo.src = videoData[index].full;
+            // Hiển thị modal bằng cách thêm lớp 'show'
+            modal.classList.add('show');
+            // Ngăn không cho cuộn trang nền
+            document.body.style.overflow = 'hidden';
+
+            // Cập nhật trạng thái của các thanh tiến trình
+            const segments = document.querySelectorAll('.progress-segment');
+            segments.forEach((seg, i) => {
+                // Thêm lớp 'active' cho thanh của video hiện tại
+                seg.classList.toggle('active', i === index);
+                // Đặt các thanh của video trước đó thành 100%, các thanh sau là 0%
+                seg.querySelector('.progress-fill').style.width = i < index ? '100%' : '0%';
+            });
+        }
+
+        // Hàm đóng modal
+        function closeModal() {
+            // Ẩn modal bằng cách xóa lớp 'show'
+            modal.classList.remove('show');
+            // Dừng video
+            modalVideo.pause();
+            // Xóa nguồn video để dừng tải
+            modalVideo.src = '';
+            // Cho phép cuộn lại trang nền
+            document.body.style.overflow = 'auto';
+            // Đặt lại kích thước modal về tự động
+            modalContent.style.width = 'auto';
+            modalContent.style.height = 'auto';
+        }
+
+        // Hàm hiển thị video tiếp theo trong danh sách
+        function showNextVideo() {
+            // Tính toán chỉ số của video tiếp theo, quay về 0 nếu đang ở cuối danh sách
+            currentVideoIndex = (currentVideoIndex + 1) % videoData.length;
+            // Mở modal với video mới
+            openModal(currentVideoIndex);
+        }
+
+        // Hàm hiển thị video trước đó trong danh sách
+        function showPrevVideo() {
+            // Tính toán chỉ số của video trước đó, quay về cuối nếu đang ở đầu danh sách
+            currentVideoIndex = (currentVideoIndex - 1 + videoData.length) % videoData.length;
+            // Mở modal với video mới
+            openModal(currentVideoIndex);
+        }
+
+        // Lắng nghe sự kiện khi toàn bộ cấu trúc DOM đã được tải xong
+        document.addEventListener('DOMContentLoaded', () => {
+            // Gọi hàm để tạo bộ sưu tập video
+            createGalleryItems();
+
+            // Lấy tất cả các mục video và video đầu tiên
+            const items = document.querySelectorAll('.gallery-item');
+            const firstVideo = items.length > 0 ? items[0].querySelector('video') : null;
+
+            // Thêm hiệu ứng hover chỉ cho màn hình desktop (rộng hơn 768px)
+            if (window.innerWidth > 768 && firstVideo) {
+                // Lặp qua từng mục video
+                items.forEach(item => {
+                    const video = item.querySelector('video');
+
+                    // Khi di chuột vào một mục
+                    item.addEventListener('mouseenter', () => {
+                        firstVideo.pause(); // Dừng video đầu tiên đang tự động phát
+                        video.play(); // Phát video đang được hover
+                    });
+
+                    // Khi di chuột ra khỏi một mục
+                    item.addEventListener('mouseleave', () => {
+                        video.pause(); // Dừng video vừa được hover
+                    });
+                });
+
+                // Khi di chuột ra khỏi toàn bộ khu vực bộ sưu tập
+                galleryContainer.addEventListener('mouseleave', () => {
+                    firstVideo.play(); // Phát lại video đầu tiên
+                });
+            }
+
+            // Thêm trình lắng nghe sự kiện click cho toàn bộ bộ sưu tập (event delegation)
+            gallery.addEventListener('click', (e) => {
+                // Tìm phần tử .gallery-item gần nhất với nơi được click
+                const item = e.target.closest('.gallery-item');
+                if (item) {
+                    // Lấy chỉ số từ thuộc tính data-index
+                    const index = parseInt(item.getAttribute('data-index'));
+                    // Mở modal với video tương ứng
+                    openModal(index);
+                }
+            });
+
+            // Lắng nghe các sự kiện của video trong modal
+            modalVideo.addEventListener('loadedmetadata', resizeModalToFitVideo); // Thay đổi kích thước modal khi video đã tải xong metadata
+            modalVideo.addEventListener('timeupdate', updateProgressBar); // Cập nhật thanh tiến trình khi video đang phát
+            modalVideo.addEventListener('ended', showNextVideo); // Tự động chuyển video tiếp theo khi video hiện tại kết thúc
+
+            // Lắng nghe sự kiện click trên nền mờ của modal để đóng
+            modal.addEventListener('click', (e) => {
+                // Nếu nơi click chính là phần tử .modal (nền mờ), thì đóng modal
+                if (e.target === modal) closeModal();
+            });
+            // Lắng nghe sự kiện nhấn phím trên toàn bộ tài liệu
+            document.addEventListener('keydown', (e) => {
+                // Nếu phím được nhấn là 'Escape', thì đóng modal
+                if (e.key === 'Escape') closeModal();
+            });
+        });
+    </script>
+
+</body>
+
+</html>
